@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">Flash — Bitcoin</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="/img/flash.png" alt="Flash" class="nav-logo-icon">
+    <span class="nav-logo-text">Flash</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/html/blog.html" data-i18n="nav_blog">Blog</a></li>
+    <li><a href="#features" data-i18n="nav_features">Benefits</a></li>
+    <li><a href="#como-funciona" data-i18n="nav_how">How it works</a></li>
+    <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+    <li>
+      <span class="lang-label" id="langLabel">ES</span>
+      <select class="lang-select" onchange="setLang(this.value)">
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="es">ES</option>
+        <option value="pt">PT</option>
+      </select>
+    </li>
+  </ul>
+  <div class="nav-auth">
+    <a href="/html/iniciar-sesion.html" class="nav-login" data-i18n="nav_login">Log in</a>
+    <a href="/html/crear-cuenta.html" class="nav-cta" data-i18n="nav_cta">Create free account</a>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-item">
+    <span class="ticker-name">BTC/USD</span>
+    <span class="ticker-price" id="btc-usd">$--</span>
+    <span class="ticker-change up" id="btc-usd-change">--</span>
+  </div>
+  <div class="ticker-item">
+    <span class="ticker-name">BTC/EUR</span>
+    <span class="ticker-price" id="btc-eur">€--</span>
+    <span class="ticker-change up" id="btc-eur-change">--</span>
+  </div>
+  <div class="ticker-item">
+    <span class="ticker-name">Bloque</span>
+    <span class="ticker-price" id="btc-block">#--</span>
+    <span class="ticker-change ticker-confirmed">confirmado</span>
+  </div>
+  <div class="ticker-item">
+    <span class="ticker-name">Mempool</span>
+    <span class="ticker-price" id="btc-fees">-- sat/vB</span>
+    <span class="ticker-change up">bajo</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1 data-i18n="hero_title">Buy Bitcoin starting<br>at 100 FCFA !</h1>
+     <p class="hero-sub" data-i18n="hero_sub">Regístrate fácilmente ingresando tu nombre, correo electrónico y número de teléfono para comenzar a operar con Bitcoin de forma segura en Flash. Nuestro proceso es rápido y sencillo, pensado para que puedas empezar en minutos con total confianza. Protegemos tu información y te brindamos una experiencia confiable desde el primer momento, para que puedas enfocarte en aprovechar todas las oportunidades del mundo Bitcoin.</p>
+    <div class="hero-btns">
+      <a href="/html/crear-cuenta.html" class="btn-primary" data-i18n="hero_cta">Get Started</a>
+      <button class="btn-ghost" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})" data-i18n="hero_how">See how it works</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <div class="trust-avatar ta1">JM</div>
+        <div class="trust-avatar ta2">KR</div>
+        <div class="trust-avatar ta3">AL</div>
+        <div class="trust-avatar ta4">SP</div>
+      </div>
+      <span class="trust-text"><strong data-i18n="trust_users">+50,000 users</strong></span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="tx-hero-widget">
+      <div class="tx-hero-header">
+        <div class="tx-live-badge">
+          <span class="live-dot"></span>
+          <span>Live</span>
+        </div>
+        <div class="tx-price-pills">
+          <span class="price-pill btc-usd">BTC: $--</span>
+          <span class="price-pill btc-xof">XOF: --</span>
+        </div>
+      </div>
+      <div class="tx-timeline" id="txTimelineHero"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-section">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">50<span>K+</span></div>
+      <div class="stat-lbl" data-i18n="stats_users">Active users</div>
+    </div>
+    <div>
+      <div class="stat-num">$<span>2M+</span></div>
+      <div class="stat-lbl" data-i18n="stats_volume">In transactions</div>
+    </div>
+    <div>
+      <div class="stat-num">99<span>.9%</span></div>
+      <div class="stat-lbl" data-i18n="stats_uptime">Uptime guaranteed</div>
+    </div>
+    <div>
+      <div class="stat-num"><span>&lt;</span>5s</div>
+      <div class="stat-lbl" data-i18n="stats_speed">Lightning delivery</div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="como-funciona">
+  <div id="como-funciona-wrapper">
+    <div id="map-panel">
+      <div id="block-mining-container">
+        <div class="bm-header">
+          <div class="bm-header-left">
+            <span class="bm-live-dot"></span>
+            <span class="bm-title">Bitcoin Blockchain</span>
+          </div>
+          <span class="bm-status" id="bmStatus">conectando...</span>
+        </div>
+
+        <div class="bm-chain" id="bmChain"></div>
+
+        <div class="bm-pending-block">
+          <div class="bm-pending-inner">
+            <div class="bm-spinner"></div>
+            <span>minando próximo bloque...</span>
+          </div>
+        </div>
+
+        <div class="bm-mining-bar">
+          <div class="bm-mining-label">
+            <span>Minando bloque siguiente</span>
+            <span id="bmMiningPercent">0%</span>
+          </div>
+          <div class="bm-progress-bar">
+            <div class="bm-progress-fill" id="bmProgressFill"></div>
+          </div>
+          <div class="bm-nonce" id="bmNonce">nonce: 0x0000000000000000</div>
+        </div>
+
+        <div class="bm-stats">
+          <div class="bm-stat-card">
+            <span class="bm-stat-label">Bloque actual</span>
+            <span class="bm-stat-value" id="bmBlockHeight">#--</span>
+          </div>
+          <div class="bm-stat-card">
+            <span class="bm-stat-label">BTC / USD</span>
+            <span class="bm-stat-value" id="bmBtcPrice">$--</span>
+          </div>
+          <div class="bm-stat-card">
+            <span class="bm-stat-label">Mempool</span>
+            <span class="bm-stat-value" id="bmMempool">-- sat/vB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="content-panel">
+      <div class="intro-section">
+        <div class="section-label" data-i18n="how_section_label">Cómo funciona</div>
+        <h2 class="section-title" data-i18n="steps_title">Comprar Bitcoin<br>en 4 pasos</h2>
+      </div>
+      <div class="steps-section">
+        <div class="step-card">
+          <div class="step-body">
+            <div class="step-text">
+              <h3 data-i18n="step_item1_title">Crear cuenta</h3>
+              <p data-i18n="step_item1_desc">Regístrate fácilmente ingresando tu nombre, correo electrónico y número de teléfono. El proceso es rápido y sencillo, y está diseñado para que puedas comenzar en pocos minutos. Tu información será protegida desde el primer momento, permitiéndote acceder a la plataforma con total confianza y seguridad.</p>
+            </div>
+            <img src="/img/create.png" alt="Crear cuenta" class="step-icon">
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-body">
+            <div class="step-text">
+              <h3 data-i18n="step_item2_title">Iniciar sesión</h3>
+              <p data-i18n="step_item2_desc">Accede a tu cuenta en cualquier momento utilizando tus credenciales. Nuestro sistema incorpora tecnologías avanzadas de cifrado y protección de datos para resguardar tu información personal y tus fondos, brindándote una experiencia segura y confiable en cada acceso.</p>
+            </div>
+            <img src="/img/sesion.png" alt="Iniciar sesión" class="step-icon">
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-body">
+            <div class="step-text">
+              <h3 data-i18n="step_item3_title">Comprar Bitcoin</h3>
+              <p data-i18n="step_item3_desc">Ingresa el monto que deseas comprar y revisa cuidadosamente los detalles de la operación. Podrás visualizar el precio en tiempo real antes de confirmar, lo que te permite tomar decisiones informadas con total transparencia. El proceso es simple, intuitivo y pensado para todo tipo de usuarios.</p>
+            </div>
+            <img src="/img/buy.png" alt="Comprar Bitcoin" class="step-icon">
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-body">
+            <div class="step-text">
+              <h3 data-i18n="step_item4_title">Confirmar transacción</h3>
+              <p data-i18n="step_item4_desc">Finaliza tu compra en cuestión de segundos con un solo paso. Una vez confirmada la operación, recibirás tu Bitcoin de forma rápida y segura en tu cuenta. Todas las transacciones se procesan eficientemente, con comisiones claras y sin costos ocultos.</p>
+            </div>
+            <img src="/img/confir.png" alt="Confirmar transacción" class="step-icon">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<section class="section" id="features">
+  <div class="section-label" data-i18n="feat_section_label">Pourquoi Flash</div>
+  <h2 class="section-title" data-i18n="feat_title">Tout ce qu'il faut pour Bitcoin</h2>
+  <div class="feat-grid-new">
+    <div class="feat-card-new">
+      <div class="feat-header-row">
+        <div class="feat-title-inline">
+          <h3 data-i18n="feat_mining_title">Minería descentralizada</h3>
+          <p data-i18n="feat_mining_desc">Respaldado por miles de nodos ASIC y pools de minería distribuidos a nivel global. La red se mantiene segura gracias al mecanismo de consenso Proof of Work, lo que la hace altamente resistente a ataques y manipulaciones. Con un suministro limitado de 21,000,000, Bitcoin garantiza escasez digital y confianza a largo plazo.</p>
+        </div>
+      </div>
+      <span class="badge" data-i18n="feat_mining_badge">⛏ Proof of Work</span>
+      <div class="glitch-container">
+        <img src="/img/mining.png" class="glitch-img" >
+      </div>
+    </div>
+    <div class="feat-card-new">
+      <div class="feat-header-row">
+        <div class="feat-title-inline">
+          <h3 data-i18n="feat_borders_title">Sin fronteras</h3>
+          <p data-i18n="feat_borders_desc">Envía y recibe valor en cualquier parte del mundo sin depender de intermediarios o restricciones geográficas. Bitcoin funciona sobre una red global abierta, accesible para cualquier persona con conexión a internet, permitiendo transferencias rápidas y sin límites tradicionales.</p>
+        </div>
+      </div>
+      <span class="badge" data-i18n="feat_borders_badge">H24/D7 · worldwide</span>
+      <div class="glitch-container">
+        <img src="/img/No Borders.png" class="glitch-img" alt="No Borders">
+      </div>
+    </div>
+    <div class="feat-card-new">
+      <div class="feat-header-row">
+        <div class="feat-title-inline">
+          <h3 data-i18n="feat_frictionless_title">Sistema sin intermediarios</h3>
+          <p data-i18n="feat_frictionless_desc">Opera directamente en una red peer-to-peer sin necesidad de bancos o entidades centrales. Cada transacción se valida de forma distribuida, eliminando puntos únicos de fallo y reduciendo costos innecesarios. Esto permite una interacción más directa, eficiente y transparente entre usuarios.</p>
+        </div>
+      </div>
+      <span class="badge" data-i18n="feat_frictionless_badge">🌐 Peer-to-Peer · Trustless</span>
+      <div class="glitch-container">
+        <img src="/img/Frictionless Payments.png" class="glitch-img" alt="Frictionless">
+      </div>
+    </div>
+    <div class="feat-card-new">
+      <div class="feat-header-row">
+        <div class="feat-title-inline">
+          <h3 data-i18n="feat_lightning_title">Red Lightning</h3>
+          <p data-i18n="feat_lightning_desc">Micropagos instantáneos y de bajo costo mediante canales off-chain que optimizan la velocidad y eficiencia. Diseñada para escalar Bitcoin, Lightning permite realizar múltiples transacciones de forma casi inmediata, manteniendo la seguridad de la red principal.</p>
+        </div>
+      </div>
+      <span class="badge" data-i18n="feat_lightning_badge">⚡ Instant · Scalable Payments</span>
+      <div class="glitch-container">
+        <img src="/img/Lightning Network.png" class="glitch-img" alt="Lightning">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<section class="section" id="wallets">
+  <h2 class="section-title" data-i18n="wallets_title">Compatible Lightning Wallets</h2>
+  <p class="wallets-sub">Flash works with all Lightning-compatible wallets. Send and receive sats easily, without complex configuration.</p>
+    
+  <div class="wallets-category">WALLETS</div>
+  <canvas id="bitcoinCanvas"></canvas>
+</section>
+
+<div class="section-separator"></div>
+
+<section class="section" id="exchanges">
+  <div class="exchanges-title">EXCHANGES</div>
+  <div class="exchanges-grid">
+    <div class="wallet-item"><a href="https://bitnob.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=bitnob.com&sz=128" alt="Bitnob" onerror="this.classList.add('placeholder');this.src='';this.textContent='BN'"><span class="wallet-name">Bitnob</span></a></div>
+    <div class="wallet-item"><a href="https://lnmarkets.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=lnmarkets.com&sz=128" alt="LN Markets" onerror="this.classList.add('placeholder');this.src='';this.textContent='LNM'"><span class="wallet-name">LN Markets</span></a></div>
+    <div class="wallet-item"><a href="https://binance.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=binance.com&sz=128" alt="Binance" onerror="this.classList.add('placeholder');this.src='';this.textContent='BI'"><span class="wallet-name">Binance</span></a></div>
+    <div class="wallet-item"><a href="https://coinbase.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=coinbase.com&sz=128" alt="Coinbase" onerror="this.classList.add('placeholder');this.src='';this.textContent='CB'"><span class="wallet-name">Coinbase</span></a></div>
+    <div class="wallet-item"><a href="https://bitfinex.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=bitfinex.com&sz=128" alt="Bitfinex" onerror="this.classList.add('placeholder');this.src='';this.textContent='BF'"><span class="wallet-name">Bitfinex</span></a></div>
+    <div class="wallet-item"><a href="https://kucoin.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=kucoin.com&sz=128" alt="Kucoin" onerror="this.classList.add('placeholder');this.src='';this.textContent='KC'"><span class="wallet-name">Kucoin</span></a></div>
+    <div class="wallet-item"><a href="https://okx.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=okx.com&sz=128" alt="OKX" onerror="this.classList.add('placeholder');this.src='';this.textContent='OK'"><span class="wallet-name">OKX</span></a></div>
+    <div class="wallet-item"><a href="https://bitget.com" target="_blank" rel="noopener noreferrer"><img class="wallet-icon" src="https://www.google.com/s2/favicons?domain=bitget.com&sz=128" alt="Bitget" onerror="this.classList.add('placeholder');this.src='';this.textContent='BG'"><span class="wallet-name">Bitget</span></a></div>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<section class="section" id="faq">
+  <div class="section-label" data-i18n="faq_section_label">FAQ</div>
+  <h2 class="section-title" data-i18n="faq_title">Questions fréquentes</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q1">Quel est le montant minimal d'achat de Bitcoin sur Flash ?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" data-i18n="faq_a1">Le montant minimal est de 100 XOF — c'est notre façon de permettre à chacun de démarrer, même petit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q2">Puis-je acheter ou vendre des bitcoins On-chain sur Flash ?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" data-i18n="faq_a2">Pas pour le moment. Les transactions On-chain seront disponibles très bientôt — nous finalisons les derniers détails techniques.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q3">Puis-je utiliser Flash pour envoyer du Bitcoin à quelqu'un ?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" data-i18n="faq_a3">Oui. Il vous suffit d'indiquer l'adresse Bitcoin de la personne au moment de l'achat, et celle-ci recevra directement les fonds sur son portefeuille. Flash facilite ainsi les transferts de Bitcoin, que ce soit pour un proche, un partenaire ou un paiement professionnel.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q4">Puis-je bénéficier de notre service partout en Afrique ?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" data-i18n="faq_a4">Pas encore. Flash est actuellement disponible au Bénin, au Togo, au Burkina Faso et en Côte d'Ivoire. Nous travaillons à élargir notre présence afin de rendre nos services accessibles dans d'autres pays d'Afrique très prochainement.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q5">Puis-je payer un commerçant par Mobile Money en utilisant Flash ?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" data-i18n="faq_a5">Oui. C'est l'une des fonctionnalités les plus pratiques de Flash. Il vous suffit de saisir le numéro Mobile Money du commerçant au moment de la vente de vos bitcoins. Flash se charge automatiquement de la conversion et le commerçant reçoit le montant équivalent en monnaie locale sur son compte Mobile Money.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-box">
+    <h2 data-i18n="cta_title">Start with 100 XOF today</h2>
+    <p data-i18n="cta_sub">Join thousands of people who are already saving with Bitcoin.</p>
+    <a href="/html/crear-cuenta.html" class="btn-white" data-i18n="cta_btn">Create free account →</a>
+  </div>
+</div>
+
+<div class="tooltip-templates">
+  <div id="tooltip-step1">
+    <div class="preview-card">
+      <div class="preview-header">
+        <span class="preview-title">Flash</span>
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip1_firstname">Prénom *</div>
+        <input type="text" class="preview-input" data-i18n="tooltip1_firstname" placeholder="Prénom *">
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip1_lastname">Nom *</div>
+        <input type="text" class="preview-input" data-i18n="tooltip1_lastname" placeholder="Nom *">
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip1_email">Adresse e-mail *</div>
+        <input type="email" class="preview-input" data-i18n="tooltip1_email" placeholder="Adresse e-mail *">
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip1_phone">Numéro de téléphone *</div>
+        <input type="tel" class="preview-input" data-i18n="tooltip1_phone" placeholder="Numéro de téléphone *">
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip1_password">Mot de passe *</div>
+        <input type="password" class="preview-input" data-i18n="tooltip1_password" placeholder="Mot de passe *">
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip1_confirm">Confirmer le mot de passe *</div>
+        <input type="password" class="preview-input" data-i18n="tooltip1_confirm" placeholder="Confirmer le mot de passe *">
+      </div>
+      <button class="preview-btn" data-i18n="tooltip1_btn">S'inscrire</button>
+    </div>
+  </div>
+  <div id="tooltip-step2">
+    <div class="preview-card">
+      <div class="preview-header">
+        <span class="preview-title">Flash</span>
+      </div>
+      <p class="preview-invite" data-i18n="tooltip2_welcome">¡Bienvenido de vuelta!</p>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip2_email">Adresse e-mail</div>
+        <input type="email" class="preview-input" data-i18n="tooltip2_email" placeholder="Adresse e-mail">
+      </div>
+      <div class="preview-field">
+        <div class="preview-label" data-i18n="tooltip2_password">Mot de passe</div>
+        <input type="password" class="preview-input" data-i18n="tooltip2_password" placeholder="Mot de passe">
+      </div>
+      <button class="preview-btn" data-i18n="tooltip2_btn">Se connecter</button>
+    </div>
+  </div>
+  <div id="tooltip-step3">
+    <div class="preview-card">
+      <div class="preview-header">
+        <span class="preview-title">Flash</span>
+      </div>
+      <h2 class="preview-sats-title" data-i18n="step3_buysats">Buy Sats</h2>
+      <div class="preview-amount-row">
+        <input type="number" class="preview-input" data-i18n="tooltip3_amount" placeholder="0">
+        <span class="preview-currency" data-i18n="tooltip3_xof">XOF</span>
+      </div>
+      <button class="preview-swap-btn">⇅</button>
+      <div class="preview-amount-row">
+        <input type="number" class="preview-input" data-i18n="tooltip3_sats" placeholder="0">
+        <span class="preview-currency">Sats</span>
+      </div>
+      <label class="preview-label" data-i18n="step3_address">Receiving address</label>
+      <div class="preview-input-row">
+        <input type="text" class="preview-input" data-i18n="tooltip3_address" placeholder="Lightning address">
+        <button class="preview-icon-btn">⛶</button>
+      </div>
+      <label class="preview-label" data-i18n="step3_payment">Payment</label>
+      <div class="preview-input-row">
+        <select class="preview-select">
+          <option data-i18n="tooltip3_country_bj">BJ +229</option>
+          <option data-i18n="tooltip3_country_ci">CI +225</option>
+          <option data-i18n="tooltip3_country_tg">TG +228</option>
+          <option data-i18n="tooltip3_country_bf">BF +226</option>
+        </select>
+        <input type="tel" class="preview-input" data-i18n="tooltip3_phone" placeholder="0112345678">
+      </div>
+      <button class="preview-btn" data-i18n="step3_confirm">Confirm and pay</button>
+    </div>
+  </div>
+</div>
+
+<div class="feat-tooltip-templates">
+  <div id="feat-tooltip-1">
+    <div class="preview-card">
+      <h3 data-i18n="feat1_title">Lightning Network</h3>
+      <p data-i18n="feat1_desc">The Lightning Network is a second-layer solution that enables instant, low-cost Bitcoin transactions by creating payment channels between users. Transactions that would take minutes or hours on the main Bitcoin network are settled in seconds.</p>
+    </div>
+  </div>
+  <div id="feat-tooltip-2">
+    <div class="preview-card">
+      <h3 data-i18n="feat2_title">KYC Verification</h3>
+      <p data-i18n="feat2_desc">Know Your Customer (KYC) is our identity verification process. We collect and verify your personal information to prevent fraud, money laundering, and ensure regulatory compliance. Your data is encrypted and protected with bank-level security.</p>
+    </div>
+  </div>
+  <div id="feat-tooltip-3">
+    <div class="preview-card">
+      <h3 data-i18n="feat3_title">Global Coverage</h3>
+      <p data-i18n="feat3_desc">Flash operates in over 15 countries across Latin America and West Africa, with support for multiple local currencies including XOF, USD, EUR, and more. Our local payment partnerships ensure the best rates and fastest deposits.</p>
+    </div>
+  </div>
+  <div id="feat-tooltip-4">
+    <div class="preview-card">
+      <h3 data-i18n="feat4_title">Mobile Apps</h3>
+      <p data-i18n="feat4_desc">Download our native iOS or Android app to manage your Bitcoin on the go. Receive instant notifications, track your transactions, and securely access your wallet with biometric authentication.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-separator"></div>
+
+<footer class="premium-footer">
+  <div class="footer-watermark">FLASH</div>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <img src="https://paywithflash.com/wp-content/uploads/2025/03/flash_logo_off.png" alt="Flash" class="footer-logo">
+      <p class="footer-tagline" data-i18n="footer_tagline">La manera más simple de guardar<br>valor con Bitcoin en África.</p>
+      <div class="footer-badges">
+        <span class="badge" data-i18n="footer_badge_secure">🔒 Seguro & cifrado</span>
+        <span class="badge" data-i18n="footer_badge_lightning">⚡ Lightning Network</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading" data-i18n="footer_product">Producto</h4>
+      <ul class="footer-links">
+        <li><a href="#benefits" data-i18n="footer_benefits">Beneficios</a></li>
+        <li><a href="#como-funciona" data-i18n="footer_how">Cómo funciona</a></li>
+        <li><a href="#faq" data-i18n="footer_faq">FAQ</a></li>
+        <li><a href="#blog" data-i18n="footer_blog">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading" data-i18n="footer_company">Compañía</h4>
+      <ul class="footer-links">
+        <li><a href="#about" data-i18n="footer_about">A propos</a></li>
+        <li><a href="#faqs" data-i18n="footer_faqs">Faqs</a></li>
+        <li><a href="#privacy" data-i18n="footer_privacy">Politique de confidentialité</a></li>
+        <li><a href="#terms" data-i18n="footer_terms">Conditions d'utilisation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading" data-i18n="footer_follow">Síguenos</h4>
+      <div class="social-icons">
+        <a href="https://x.com/btcflashxyz" target="_blank" rel="noopener noreferrer" class="social-icon">𝕏</a>
+        <a href="https://www.linkedin.com/company/bitcoinflashxyz" target="_blank" rel="noopener noreferrer" class="social-icon">in</a>
+        <a href="https://www.facebook.com/bitcoinflashxyz" target="_blank" rel="noopener noreferrer" class="social-icon">f</a>
+        <a href="https://t.me/bitcoinflashxyz" target="_blank" rel="noopener noreferrer" class="social-icon">✈</a>
+        <a href="https://whatsapp.com/channel/0029VbAh0Nm3mFY5HS6CQc34" target="_blank" rel="noopener noreferrer" class="social-icon">w</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-separator"></div>
+
+  <div class="footer-bottom">
+    <span data-i18n="footer_copyright">© 2025 Flash. Tous droits réservés.</span>
+    <span data-i18n="footer_made_for">Hecho con ⚡ para África</span>
+  </div>
+</footer>
+
+<script src="/js/bitcoin-animation.js"></script>
+<script src="/js/landing.js"></script>
+</body>
+</html>
